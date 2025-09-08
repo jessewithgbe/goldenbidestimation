@@ -86,6 +86,17 @@
       box-shadow:0 3px 6px rgba(0,0,0,0.2);
     }
     .chat-btn:hover { background:#d35400; }
+
+    /* Form */
+    form label { display:block; margin-top:15px; font-weight:bold; }
+    form input, form textarea {
+      width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:5px;
+    }
+    form button {
+      margin-top:20px; background:#f39c12; color:white; padding:12px; border:none;
+      border-radius:5px; font-weight:bold; cursor:pointer; width:100%;
+    }
+    form button:hover { background:#d35400; }
   </style>
 </head>
 <body>
@@ -107,6 +118,7 @@
     <a onclick="showPage('about')">About</a>
     <a onclick="showPage('services')">Services</a>
     <a onclick="showPage('faq')">FAQ</a>
+    <a onclick="showPage('estimate')">Get Estimate</a>
     <a onclick="showPage('contact')">Contact</a>
   </nav>
 
@@ -115,7 +127,7 @@
     <div class="hero">
       <h2>Accurate Estimates, Stronger Bids</h2>
       <p>Helping Contractors across USA, Canada, UK & Australia Win More Projects</p>
-      <a onclick="showPage('contact')" class="btn">Get Estimate</a>
+      <a onclick="showPage('estimate')" class="btn">Get Estimate</a>
     </div>
     <div style="margin-top:40px; text-align:center;">
       <h2>Why Choose Us?</h2>
@@ -175,6 +187,33 @@
       <summary>Do you cover all trades?</summary>
       <p>Yes, we provide takeoffs for all major construction trades.</p>
     </div>
+  </section>
+
+  <!-- Estimate -->
+  <section id="estimate" class="section">
+    <h2>Request an Estimate</h2>
+    <p style="text-align:center; margin-bottom:20px;">
+      Upload your project plans and provide details. We’ll review and send you a detailed estimate.
+    </p>
+    <form action="https://formspree.io/f/mldwaken" method="POST" enctype="multipart/form-data"
+          style="max-width:600px; margin:auto; background:white; padding:20px; border-radius:10px; box-shadow:0 3px 6px rgba(0,0,0,0.1);">
+      <label for="name">Name</label>
+      <input type="text" name="name" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" name="phone" id="phone">
+
+      <label for="details">Project Details</label>
+      <textarea name="details" id="details" rows="4" required></textarea>
+
+      <label for="file">Upload File</label>
+      <input type="file" name="file" id="file">
+
+      <button type="submit">Submit Request</button>
+    </form>
   </section>
 
   <!-- Contact -->
